@@ -1,0 +1,33 @@
+
+# Java build files
+*.class
+*.war
+**/target/
+
+# macOS files
+.DS_Store
+
+# IDE files
+.idea/
+.vscode/
+
+# Private environment files
+.env
+.env.*
+!.env.example
+
+# Local configuration and secrets
+application-local.properties
+application-secret.properties
+
+# Logs
+*.log
+
+# Old command-line project files
+/lib/
+/out/
+/src/
+
+# Temporary files
+*.tmp
+/sql/Practicesql.sql

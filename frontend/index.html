@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cashlytics | Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- =====================================
+         AUTHENTICATION
+    ====================================== -->
+
+    <section id="authSection" class="auth-section">
+
+        <div class="auth-card">
+
+            <!-- BRAND -->
+            <div class="auth-brand">
+                <h1>Cashlytics</h1>
+                <p>Smart Expense Management</p>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <h2>Welcome Back</h2>
+
+                <p class="auth-subtitle">
+                    Login to manage your finances.
+                </p>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Email address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit">
+                    Login
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+
+                    <button type="button" id="showRegister">
+                        Register
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- REGISTRATION FORM -->
+            <form id="registerForm" hidden>
+
+                <h2>Create Account</h2>
+
+                <p class="auth-subtitle">
+                    Start managing your expenses today.
+                </p>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Full name"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Email address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Password (minimum 8 characters)"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+                <p class="auth-switch">
+                    Already have an account?
+
+                    <button type="button" id="showLogin">
+                        Login
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- AUTHENTICATION MESSAGE -->
+            <p id="authMessage"></p>
+
+        </div>
+
+        <!-- WELCOME POPUP -->
+        <div id="welcomePopup" class="welcome-popup">
+
+            <div class="welcome-popup-card">
+
+                <h2>Welcome to Cashlytics!</h2>
+
+                <p>
+                    Your finances, organised smarter.
+                    Start managing your money with confidence.
+                </p>
+
+                <button type="button" id="closeWelcomePopup">
+                    Let's Get Started
+                </button>
+                <p class="popup-footer">
+    © 2026 Cashlytics. All rights reserved.
+    <br>
+    Developed by Klaus
+</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header id="appHeader" hidden>
+
+        <div>
+            <h1>Cashlytics</h1>
+            <p>Personal Expense Tracker</p>
+        </div>
+
+        <div>
+
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+            >
+                Dark Mode
+            </button>
+
+            <button
+                type="button"
+                id="logoutButton"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         MAIN DASHBOARD
+    ====================================== -->
+
+    <main class="container" id="appContainer" hidden>
+
+
+        <!-- DASHBOARD WELCOME -->
+
+        <section class="welcome">
+
+            <h2>Dashboard</h2>
+
+            <p>
+                Welcome back! Here's your financial overview.
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             1. SUMMARY CARDS
+        ================================== -->
+
+        <section class="summary-cards">
+
+            <div class="card">
+
+                <h3>Total Expenses</h3>
+
+                <p id="totalExpenses">₹0.00</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>This Month</h3>
+
+                <p id="monthlyExpenses">₹0.00</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Total Transactions</h3>
+
+                <p id="totalTransactions">0</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             2. MONTHLY BUDGET
+        ================================== -->
+
+        <section class="budget-section">
+
+            <div class="budget-header">
+
+                <div>
+
+                    <h2>Monthly Budget</h2>
+
+                    <p>
+                        Set your monthly spending limits and track your expenses.
+                    </p>
+
+                </div>
+
+                <input
+                    type="month"
+                    id="budgetMonth"
+                >
+
+            </div>
+
+
+            <!-- BUDGET SETUP FORM -->
+
+            <div class="budget-form-card">
+
+                <h3>Set Your Budget</h3>
+
+                <form id="budgetForm">
+
+                    <div class="budget-input-group">
+
+                        <label for="totalBudget">
+                            Overall Monthly Budget (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="totalBudget"
+                            placeholder="Enter monthly limit"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <h3>Category-wise Budgets</h3>
+
+                    <div class="category-budget-inputs">
+
+                        <div class="budget-input-group">
+
+                            <label for="foodBudget">Food (₹)</label>
+
+                            <input
+                                type="number"
+                                id="foodBudget"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Food limit"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="budget-input-group">
+
+                            <label for="travelBudget">Travel (₹)</label>
+
+                            <input
+                                type="number"
+                                id="travelBudget"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Travel limit"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="budget-input-group">
+
+                            <label for="shoppingBudget">Shopping (₹)</label>
+
+                            <input
+                                type="number"
+                                id="shoppingBudget"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Shopping limit"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="budget-input-group">
+
+                            <label for="billsBudget">Bills (₹)</label>
+
+                            <input
+                                type="number"
+                                id="billsBudget"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Bills limit"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="budget-input-group">
+
+                            <label for="entertainmentBudget">
+                                Entertainment (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="entertainmentBudget"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="Entertainment limit"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit">
+                        Save Monthly Budget
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- BUDGET SUMMARY -->
+
+            <div
+                id="budgetSummary"
+                class="budget-summary"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================
+             3. EXPENSE ANALYTICS
+        ================================== -->
+
+        <section class="analytics-section">
+
+            <div class="analytics-header">
+
+                <div>
+
+                    <h2>Expense Analytics</h2>
+
+                    <p>
+                        Understand where your money goes.
+                    </p>
+
+                </div>
+
+
+                <select id="analyticsFilter">
+
+                    <option value="7">Last 7 Days</option>
+
+                    <option value="30">Last 30 Days</option>
+
+                    <option value="6" selected>Last 6 Months</option>
+
+                    <option value="all">All Time</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="analytics-cards">
+
+                <div class="analytics-card">
+
+                    <h3>Monthly Spending</h3>
+
+                    <canvas id="monthlyChart"></canvas>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <h3>Category-wise Expenses</h3>
+
+                    <canvas id="categoryChart"></canvas>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <h3>Spending Trends</h3>
+
+                    <canvas id="trendChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             4. ADD NEW EXPENSE
+        ================================== -->
+
+        <section class="expense-section">
+
+            <h2>Add New Expense</h2>
+
+            <form id="expenseForm">
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="category"
+                    list="categorySuggestions"
+                    placeholder="Enter or select a category"
+                    required
+                >
+
+                <datalist id="categorySuggestions">
+
+                    <option value="Food">
+                    <option value="Travel">
+                    <option value="Shopping">
+                    <option value="Bills">
+                    <option value="Entertainment">
+
+                </datalist>
+
+
+                <input
+                    type="date"
+                    id="expenseDate"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="note"
+                    placeholder="Enter a note"
+                    maxlength="255"
+                >
+
+                <button type="submit">
+                    Add Expense
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================
+             5. RECENT TRANSACTIONS
+        ================================== -->
+
+        <section class="expense-section">
+
+            <h2>Recent Transactions</h2>
+
+
+            <!-- SEARCH AND FILTERS -->
+
+            <div class="filter-section">
+
+                <div class="search-group">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by note or category..."
+                    >
+
+                    <button
+                        type="button"
+                        id="searchButton"
+                    >
+                        Search
+                    </button>
+
+                </div>
+
+
+                <select id="categoryFilter">
+
+                    <option value="">All Categories</option>
+
+                </select>
+
+
+                <input
+                    type="date"
+                    id="dateFilter"
+                    title="Filter by date"
+                >
+
+
+                <input
+                    type="number"
+                    id="amountFilter"
+                    placeholder="Exact amount (₹)"
+                    min="0"
+                    step="0.01"
+                >
+
+
+                <button
+                    type="button"
+                    id="clearFilters"
+                >
+                    Clear Filters
+                </button>
+
+            </div>
+
+
+            <!-- TRANSACTION TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Note</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="expenseList">
+
+                        <tr>
+
+                            <td colspan="6">
+                                No expenses yet.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             6. MONTHLY REPORTS
+        ================================== -->
+
+        <section class="report-section">
+
+            <h2>Monthly Reports</h2>
+
+            <div class="report-card">
+
+                <p>
+                    Generate a PDF report of your monthly expenses.
+                </p>
+
+
+                <div class="report-controls">
+
+                    <label for="reportMonth">
+                        Select Month:
+                    </label>
+
+                    <input
+                        type="month"
+                        id="reportMonth"
+                    >
+
+
+                    <button
+                        type="button"
+                        id="generatePdfButton"
+                    >
+                        Generate PDF Report
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="exportCsvButton"
+                    >
+                        Export Expenses to CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
